@@ -11,30 +11,11 @@
 │   ├── log_collect.py // 创建任务、监控、收集数据
 │   ├── monitor.py // 监控集群
 │   ├── predict.py // 根据任务参数预测组件运行时间
-│   ├── __pycache__
-│   │   ├── dag.cpython-312.pyc
-│   │   ├── __init__.cpython-310.pyc
-│   │   ├── __init__.cpython-312.pyc
-│   │   ├── K8sEnv.cpython-310.pyc
-│   │   ├── K8sEnv.cpython-312.pyc
-│   │   ├── monitor.cpython-312.pyc
-│   │   └── predict.cpython-312.pyc
 │   ├── test.py 
 │   └── try.py
 ├── README.md
-├── requirements.txt
-└── reward.log
+└── requirements.txt
 
-TODO:
 
-检查监控节点 IP 是否对应
 
-修改 Prompt
-
-修改故障的参数、监控数据收集间隔
-
-加入任务网络需求功能
-
-收集数据
-
-修改采样参数设置
+在.\drs-scheduler\myenv\LLM_query.py 中配置LLMtoken，具体参数请查看LLM请求参数
