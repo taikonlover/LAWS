@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: minio-pv
+  namespace: kubeflow
+spec:
+  capacity:
+    storage: 20Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+#  storageClassName: mysql-pv  # 定义存储类名称
+#  nfs:
+  hostPath:
+    path: /home/user1/minio/data
+#    server: 10.154.22.10

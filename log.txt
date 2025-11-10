@@ -1,0 +1,62 @@
+```json
+{
+  "nodename": "k8snode1",
+  "first_time_to_fail": "2023-07-06T15:49:24.72932Z",
+  "cpu_usage_rate": "1.89",
+  "mem_usage_rate": "8.32",
+  "net_in": "2.31",
+  "net_out": "36.91",
+  "disk_read": "0.0",
+  "disk_write": "0.0"
+},
+{
+  "nodename": "k8snode2",
+  "first_time_to_fail": "2023-07-06T15:49:24.72932Z",
+  "cpu_usage_rate": "6.32",
+  "mem_usage_rate": "44.46",
+  "net_in": "25.25",
+  "net_out": "91.97",
+  "disk_read": "0.0",
+  "disk_write": "8.54"
+},
+{
+  "nodename": "k8snode3",
+  "first_time_to_fail": "2023-07-06T15:49:24.72932Z",
+  "cpu_usage_rate": "2.65",
+  "mem_usage_rate": "16.05",
+  "net_in": "6.13",
+  "net_out": "54.07",
+  "disk_read": "0.0",
+  "disk_write": "97.96"
+},
+{
+  "nodename": "k8snode4",
+  "first_time_to_fail": "2023-07-06T15:49:24.72932Z",
+  "cpu_usage_rate": "2.18",
+  "mem_usage_rate": "21.72",
+  "net_in": "35.41",
+  "net_out": "96.28",
+  "disk_read": "0.0",
+  "disk_write": "108.28"
+},
+{
+  "nodename": "k8snode5",
+  "first_time_to_fail": "2023-07-06T15:49:24.72932Z",
+  "cpu_usage_rate": "6.36",
+  "mem_usage_rate": "57.99",
+  "net_in": "299.57",
+  "net_out": "453.44",
+  "disk_read": "0.0",
+  "disk_write": "292.71"
+},
+{
+  "nodename": "k8snode6",
+  "first_time_to_fail": "2023-07-06T15:49:24.72932Z",
+  "cpu_usage_rate": "5.21",
+  "mem_usage_rate": "48.51",
+  "net_in": "2519.42",
+  "net_out": "3427.82",
+  "disk_read": "0.0",
+  "disk_write": "449.5"
+}
+```

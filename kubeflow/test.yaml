@@ -1,0 +1,31 @@
+# PIPELINE DEFINITION
+# Name: 1
+components:
+  comp-custom-component:
+    executorLabel: exec-custom-component
+deploymentSpec:
+  executors:
+    exec-custom-component:
+      container:
+        args:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        command:
+        - stress.sh
+        image: 10.154.22.10:5000/mystress
+pipelineInfo:
+  name: '1'
+root:
+  dag:
+    tasks:
+      custom-component:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-custom-component
+        taskInfo:
+          name: custom-component
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.12.1

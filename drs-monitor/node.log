@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/Data/user9/schedule_dir/simulation_platform/fog_compute/DRS/drs-monitor/monitor.py", line 180, in <module>
+    last_in, last_out, last_time = getNetUsage()
+                                   ^^^^^^^^^^^^^
+  File "/mnt/Data/user9/schedule_dir/simulation_platform/fog_compute/DRS/drs-monitor/monitor.py", line 88, in getNetUsage
+    now_in, now_out = [int(item) for item in net.split(' ')]
+                       ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: ''

@@ -1,0 +1,10 @@
+sudo ./main --secure-port=30000 \
+--leader-elect=true \
+--kubeconfig=/home/user9/newd/.kube/config \
+--leader-elect-resource-name=llm-scheduler \
+--authentication-kubeconfig=/etc/kubernetes/scheduler.conf \
+--authorization-kubeconfig=/etc/kubernetes/scheduler.conf \
+--bind-address=127.0.0.1 \
+--profiling=false \
+--config=/mnt/Data/user9/schedule_dir/simulation_platform/fog_compute/DRS/LLM_schedule/schedule-config.yaml \
+--v=5

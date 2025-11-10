@@ -1,0 +1,42 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: enforce-node-anti-affinity-for-namespace
+  annotations:
+    policies.kyverno.io/title: Enforce Node Anti-Affinity for a Specific Namespace
+    policies.kyverno.io/category: Workload Isolation
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/subject: Pod
+    policies.kyverno.io/description: >-
+      This policy injects a required node anti-affinity rule into pods created
+      in a specific namespace. This prevents them from being scheduled onto nodes
+      with the 'scheduling-policy=restricted' label. This restriction is strictly
+      limited to the specified namespace and does not affect any other workloads.
+spec:
+  validationFailureAction: Enforce
+  background: false # mutate 策略通常不需要开启 background
+  rules:
+    - name: add-node-anti-affinity-to-pods
+      # 精准匹配您的目标命名空间
+      match:
+        any:
+        - resources:
+            kinds:
+              - Pod
+            namespaces:
+              - kubeflow
+      # 使用 mutate 规则来修改 Pod 定义
+      mutate:
+        patchStrategicMerge:
+          spec:
+            affinity:
+              nodeAffinity:
+                # 这是一个强制性规则，在调度期间必须满足
+                requiredDuringSchedulingIgnoredDuringExecution:
+                  nodeSelectorTerms:
+                  - matchExpressions:
+                    # 规则：节点的 'scheduling-policy' 标签的值不能是 'restricted'
+                    - key: scheduling-policy
+                      operator: NotIn
+                      values:
+                      - restricted

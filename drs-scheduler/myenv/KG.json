@@ -1,0 +1,74 @@
+{
+  "relations": [
+    {
+      "head": "关键路径组件优先分配",
+      "relation": "影响",
+      "tail": "任务完成时间偏差"
+    },
+    {
+      "head": "非k8snode1利用率",
+      "relation": "正向关联",
+      "tail": "用户满意度(score)"
+    },
+    {
+      "head": "磁盘密集型组件",
+      "relation": "应避免分配至",
+      "tail": "高disk_write节点"
+    },
+    {
+      "head": "故障恢复概率(对数正态分布)",
+      "relation": "决定",
+      "tail": "节点重调度时间窗口"
+    },
+    {
+      "head": "并行组件",
+      "relation": "适合分配至",
+      "tail": "多低负载节点"
+    },
+    {
+      "head": "CPU使用率阈值(<80%)",
+      "relation": "用于避免",
+      "tail": "计算资源瓶颈"
+    },
+    {
+      "head": "镜像下载阶段分散调度",
+      "relation": "减少",
+      "tail": "磁盘IO竞争"
+    },
+    {
+      "head": "其他节点故障概率(威布尔分布)",
+      "relation": "需要",
+      "tail": "关键组件冗余部署"
+    },
+    {
+      "head": "内存使用率阈值(<70%)",
+      "relation": "预防",
+      "tail": "OOM风险"
+    },
+    {
+      "head": "计算密集型组件",
+      "relation": "应优先分配至",
+      "tail": "低CPU使用率节点"
+    },
+    {
+      "head": "k8snode1不可故障",
+      "relation": "作为",
+      "tail": "最后调度选择"
+    },
+    {
+      "head": "任务完成时间偏差",
+      "relation": "负向影响",
+      "tail": "用户满意度(score)"
+    },
+    {
+      "head": "前驱组件完成状态",
+      "relation": "决定",
+      "tail": "后续组件调度时序"
+    },
+    {
+      "head": "服务请求到达率(泊松分布)",
+      "relation": "要求",
+      "tail": "动态资源预留"
+    }
+  ]
+}

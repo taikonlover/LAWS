@@ -1,0 +1,48 @@
+# PIPELINE DEFINITION
+# Name: factory-build
+# Description: Builds a Kubeflow Pipeline
+components:
+  comp-dynamic-component:
+    executorLabel: exec-dynamic-component
+  comp-dynamic-component-2:
+    executorLabel: exec-dynamic-component-2
+deploymentSpec:
+  executors:
+    exec-dynamic-component:
+      container:
+        args:
+        - Hello, train!
+        command:
+        - echo
+        image: alpine
+    exec-dynamic-component-2:
+      container:
+        args:
+        - Hello, preprocess!
+        command:
+        - echo
+        image: alpine
+pipelineInfo:
+  description: Builds a Kubeflow Pipeline
+  name: factory-build
+root:
+  dag:
+    tasks:
+      dynamic-component:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-dynamic-component
+        dependentTasks:
+        - dynamic-component-2
+        taskInfo:
+          name: dynamic-component
+      dynamic-component-2:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-dynamic-component-2
+        taskInfo:
+          name: dynamic-component-2
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.12.1

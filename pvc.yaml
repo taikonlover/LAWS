@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-pv-claim
+  namespace: kubeflow
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: mysql-pv  # 必须与 PV 的 storageClassName 一致
+  resources:
+    requests:
+      storage: 10Gi

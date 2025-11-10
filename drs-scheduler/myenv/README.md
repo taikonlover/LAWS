@@ -1,0 +1,8 @@
+dqn_sch_log 为dqn的数据
+k8s_sch_log3 为k8s默认调度器的数据
+k8s_sch_logs4 为k8s加了优先调度到fog节点的数据LLM_log3最新数据
+LLM_log3 没有time_rate
+LLM_log4 有time_rate ×
+LLM_log5 有time_rate+负载均衡
+LLM_log6 没有任何提示
+LLM_log7 有time_rate+负载均衡+完全使用kg

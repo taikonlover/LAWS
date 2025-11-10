@@ -1,0 +1,29 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: recommend-node-affinity
+spec:
+  rules:
+    - name: inject-label-for-k8snode1
+      match:
+        resources:
+          kinds:
+            - Pod
+      preconditions:
+        all:
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*system-container-impl*"
+      mutate:
+        patchStrategicMerge:
+          spec:
+            affinity:
+              nodeAffinity:
+                preferredDuringSchedulingIgnoredDuringExecution:
+                - weight: 60
+                  preference:
+                    matchExpressions:
+                    - key: fog  # 节点标签键（如 disktype）
+                      operator: In
+                      values:
+                      - "True"  # 节点标签值（如 ssd）

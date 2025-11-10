@@ -1,0 +1,17 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: set-custom-scheduler
+spec:
+  background: false
+  rules:
+    - name: inject-scheduler
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["kubeflow"]  # 指定目标命名空间
+      mutate:
+        patchStrategicMerge:
+          spec:
+            schedulerName: "dqn-plugin"  # 自定义调度器名称

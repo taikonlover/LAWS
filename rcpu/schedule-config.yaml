@@ -1,0 +1,63 @@
+apiVersion: kubescheduler.config.k8s.io/v1beta3
+kind: KubeSchedulerConfiguration
+clientConnection:
+  kubeconfig: "/etc/kubernetes/scheduler.conf"
+leaderElection:
+  leaderElect: true
+  resourceName: rcpuscheduler
+  resourceNamespace: kube-system
+  leaseDuration: 1m
+  renewDeadline: 50s
+parallelism: 4
+profiles:
+  - schedulerName: rcpuscheduler
+    plugins:
+      filter:
+        enabled:
+          - name: rcpuscheduler
+        disabled:
+          - name: "*"
+      score:
+        enabled:
+          - name: rcpuscheduler
+        disabled:
+          - name: "*"
+#      queueSort:
+#        enabled:
+#          - name: default-scheduler
+#      preFilter:
+#        enabled:
+#          - name: default-scheduler
+#      postFilter:
+#        enabled:
+#          - name: default-scheduler
+#      preScore:
+#        enabled:
+#          - name: default-scheduler
+#      score:
+#        enabled:
+#          - name: default-scheduler
+#      reserve:
+#        enabled:
+#          - name: default-scheduler
+#      permit:
+#        enabled:
+#          - name: default-scheduler
+#      preBind:
+#        enabled:
+#          - name: default-scheduler
+#      bind:
+#        enabled:
+#          - name: default-scheduler
+#      postBind:
+#        enabled:
+#          - name: default-scheduler
+#      multiPoint:
+#        enabled:
+#          - name: default-scheduler
+    pluginConfig:
+      - name: dqn-plugin
+        args:
+          --port: 30000
+          favorite_number: 7
+          thanks_to: "thockin"

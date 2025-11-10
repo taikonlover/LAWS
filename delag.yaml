@@ -1,0 +1,27 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: inject-delay-initcontainer
+spec:
+  rules:
+    - name: add-delay-for-k8snode1-pods
+      match:
+        any:
+        - resources:
+            kinds:
+              - Pod
+      preconditions:
+        all:
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*k8snode1*"
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*system-container-impl*"
+      mutate:
+        patchStrategicMerge:
+          spec:
+            initContainers:
+              - name: delay-container
+                image: busybox
+                command: ["sh", "-c", "sleep 5"]

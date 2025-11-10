@@ -1,0 +1,127 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  annotations:
+    rbac.authorization.kubernetes.io/autoupdate: "true"
+  labels:
+    kubernetes.io/bootstrapping: rbac-defaults
+  name: rcpuscheduler-clusterrole
+rules:
+  - apiGroups:
+      - coordination.k8s.io
+    resources:
+      - leases
+    verbs:
+      - create
+  - apiGroups:
+      - coordination.k8s.io
+    resourceNames:
+      - kube-scheduler
+      - rcpuscheduler
+    resources:
+      - leases
+    verbs:
+      - get
+      - update
+  - apiGroups:
+      - ""
+    resourceNames:
+      - kube-scheduler
+      - rcpuscheduler
+    resources:
+      - endpoints
+    verbs:
+      - delete
+      - get
+      - patch
+      - update
+  - apiGroups:
+      - "*"
+    resources:
+      - "*"
+    verbs:
+      - "*"
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: rcpucheduler-sa
+  namespace: kube-system
+automountServiceAccountToken: true
+---
+kind: ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: rcpuscheduler-clusterrolebinding
+  namespace: kube-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: rcpuscheduler-clusterrole
+subjects:
+  - kind: ServiceAccount
+    name: sample-scheduler-sa
+    namespace: kube-system
+  - kind: User
+    name: system:kube-scheduler
+    namespace: kube-system
+---
+#apiVersion: apps/v1
+#kind: Deployment
+#metadata:
+#  name: llm-scheduler
+#  namespace: kube-system
+#  labels:
+#    component: llm-scheduler
+#spec:
+#  replicas: 1
+#  selector:
+#    matchLabels:
+#      component: llm-scheduler
+#  template:
+#    metadata:
+#      labels:
+#        component: llm-scheduler
+#    spec:
+##      hostNetwork: true
+#      serviceAccount: llm-scheduler-sa
+#      priorityClassName: system-cluster-critical
+#      containers:
+#        - name: llm-server
+#          image: 10.154.22.10:5000/llm:v1
+#          imagePullPolicy: Always
+#          args:
+#            - python
+#            - llm.py
+#        - name: scheduler-ctrl
+#          image: 10.154.22.10:5000/llm-plugin:v1
+#          imagePullPolicy: Always
+#          args:
+#            - main
+#            - --secure-port=30000
+#            - --leader-elect=true
+#            - --kubeconfig=/root/.kube/config
+#            - --leader-elect-resource-name=llm-plugin
+#            - --authentication-kubeconfig=/etc/kubernetes/scheduler.conf
+#            - --authorization-kubeconfig=/etc/kubernetes/scheduler.conf
+#            - --bind-address=127.0.0.1
+#            - --profiling=false
+#            - --config=/root/schedule-config.yaml
+#            - --v=5
+#          env:
+#            - name: KUBECONFIG
+#              value: "/root/.kube/config"
+##      volumes:
+##        - name: kube-config-path
+##          hostPath:
+##            path: /root/myschedule/config    # 需修改，k8s 配置文件位置
+##            type: File
+##        - name: kube-schedule-conf
+##          hostPath:
+##            path: /root/myschedule/schedule.conf
+##            type: File
+##        - name: kube-sch-conf
+##          hostPath:
+##            path: /root/myschedule/sameple-config.yaml
+##            type: File
+##      nodeName: k8s-master

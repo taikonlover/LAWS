@@ -1,0 +1,82 @@
+# PIPELINE DEFINITION
+# Name: my-pipeline
+# Description: A simple pipeline with retry mechanism
+# Inputs:
+#    param1: str
+#    param2: str
+components:
+  comp-my-task:
+    executorLabel: exec-my-task
+    inputDefinitions:
+      parameters:
+        param1:
+          parameterType: STRING
+        param2:
+          parameterType: STRING
+deploymentSpec:
+  executors:
+    exec-my-task:
+      container:
+        args:
+        - --executor_input
+        - '{{$}}'
+        - --function_to_execute
+        - my_task
+        command:
+        - sh
+        - -c
+        - "\nif ! [ -x \"$(command -v pip)\" ]; then\n    python3 -m ensurepip ||\
+          \ python3 -m ensurepip --user || apt-get install python3-pip\nfi\n\nPIP_DISABLE_PIP_VERSION_CHECK=1\
+          \ python3 -m pip install --quiet --no-warn-script-location 'kfp==2.12.1'\
+          \ '--no-deps' 'typing-extensions>=3.7.4,<5; python_version<\"3.9\"'  &&\
+          \  python3 -m pip install --quiet --no-warn-script-location 'pandas' &&\
+          \ \"$0\" \"$@\"\n"
+        - sh
+        - -ec
+        - 'program_path=$(mktemp -d)
+
+
+          printf "%s" "$0" > "$program_path/ephemeral_component.py"
+
+          _KFP_RUNTIME=true python3 -m kfp.dsl.executor_main                         --component_module_path                         "$program_path/ephemeral_component.py"                         "$@"
+
+          '
+        - "\nimport kfp\nfrom kfp import dsl\nfrom kfp.dsl import *\nfrom typing import\
+          \ *\n\ndef my_task(param1: str, param2: str) -> None:\n    param1 = int(param1)\n\
+          \    import pandas as pd\n    print(f\"Running task with parameters: {param1},\
+          \ {param2}\")\n    # \u6A21\u62DF\u4EFB\u52A1\u903B\u8F91\n    if param1\
+          \ < 0:\n        raise ValueError(\"param1 must be non-negative\")\n    df\
+          \ = pd.DataFrame({'A': [param1], 'B': [param2]})\n    print(df)\n\n"
+        image: python:3.9
+pipelineInfo:
+  description: A simple pipeline with retry mechanism
+  name: my-pipeline
+root:
+  dag:
+    tasks:
+      my-task:
+        cachingOptions:
+          enableCache: true
+        componentRef:
+          name: comp-my-task
+        inputs:
+          parameters:
+            param1:
+              componentInputParameter: param1
+            param2:
+              componentInputParameter: param2
+        retryPolicy:
+          backoffDuration: 0s
+          backoffFactor: 2.0
+          backoffMaxDuration: 3600s
+          maxRetryCount: 3
+        taskInfo:
+          name: my-task
+  inputDefinitions:
+    parameters:
+      param1:
+        parameterType: STRING
+      param2:
+        parameterType: STRING
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.12.1

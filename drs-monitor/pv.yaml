@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: dev-pv
+spec:
+  capacity:
+    storage: 1Gi  # 这里只是一个示例容量，实际使用时可根据需求调整
+  accessModes:
+    - ReadOnlyMany  # 根据实际需求选择合适的访问模式
+  hostPath:
+    path: /proc

@@ -1,0 +1,150 @@
+#apiVersion: kyverno.io/v1
+#kind: ClusterPolicy
+#metadata:
+#  name: inject-node-affinity
+#spec:
+#  rules:
+#    - name: inject-priority-affinity
+#      match:
+#        any:
+#        - resources:
+#            kinds:
+#              - Pod
+#            namespaces:
+#              - kubeflow  # 例如：prod
+#      mutate:
+#        patchStrategicMerge:
+#          spec:
+#            affinity:
+#              nodeAffinity:
+##                preferredDuringSchedulingIgnoredDuringExecution:
+##                - weight: 80
+##                  preference:
+##                    matchExpressions:
+##                    - key: fog  # 例如：region
+##                      operator: In
+##                      values:
+##                      - "True"  # 例如：east
+#                requiredDuringSchedulingIgnoredDuringExecution:
+#                  nodeSelectorTerms:
+#                    - matchExpressions:
+#                        - key: fault
+#                          operator: NotIn
+#                          values:
+#                            - "True"
+
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: schedule-cloud-pods
+spec:
+  rules:
+    - name: inject-label-for-k8snode1
+      match:
+        resources:
+          kinds:
+            - Pod
+      preconditions:
+        all:
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*k8snode1*"
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*system-container-impl*"
+      mutate:
+        patchStrategicMerge:
+          spec:
+            nodeSelector:  # 直接指定节点选择器
+              node-name: k8snode1
+    - name: inject-label-for-k8snode2
+      match:
+        resources:
+          kinds:
+            - Pod
+      preconditions:
+        all:
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*k8snode2*"
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*system-container-impl*"
+      mutate:
+        patchStrategicMerge:
+          spec:
+            nodeSelector:  # 直接指定节点选择器
+              node-name: k8snode2
+    - name: inject-label-k8snode3
+      match:
+        resources:
+          kinds:
+            - Pod
+      preconditions:
+        all:
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*k8snode3*"
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*system-container-impl*"
+      mutate:
+        patchStrategicMerge:
+          spec:
+            nodeSelector:  # 直接指定节点选择器
+              node-name: k8snode3
+    - name: inject-label-for-k8snode4
+      match:
+        resources:
+          kinds:
+            - Pod
+      preconditions:
+        all:
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*k8snode4*"
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*system-container-impl*"
+      mutate:
+        patchStrategicMerge:
+          spec:
+            nodeSelector:  # 直接指定节点选择器
+              node-name: k8snode4
+    - name: inject-label-for-k8snode5
+      match:
+        resources:
+          kinds:
+            - Pod
+      preconditions:
+        all:
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*k8snode5*"
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*system-container-impl*"
+      mutate:
+        patchStrategicMerge:
+          spec:
+            nodeSelector:  # 直接指定节点选择器
+              node-name: k8snode5
+    - name: inject-label-for-k8snode6
+      match:
+        resources:
+          kinds:
+            - Pod
+      preconditions:
+        all:
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*k8snode6*"
+          - key: "{{ request.object.metadata.name  }}"
+            operator: In
+            value: "*system-container-impl*"
+      mutate:
+        patchStrategicMerge:
+          spec:
+            nodeSelector:  # 直接指定节点选择器
+              node-name: k8snode6

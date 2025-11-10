@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: node-exporter
+spec:
+  selector:
+    matchLabels:
+      app: node-exporter  # 匹配Service的标签
+  endpoints:
+    - port: http            # 对应Service的端口名称
+      interval: 5s
+  namespaceSelector:
+    matchNames: ["monitoring"]
+  jobLabel: node-exporter
+#  relabelConfigs:
+#    - sourceLabels: [__meta_kubernetes_node_address_InternalIP]
+#      targetLabel: instance  # 将节点IP作为实例标签
+#    - action: replace
+#      sourceLabels: [__meta_kubernetes_node_name]
+#      targetLabel: kubernetes_node  # 添加节点名称标签
